@@ -1,0 +1,893 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Typography ─── */
+* {
+  font-family: 'Bahnschrift Light', 'DIN Alternate', sans-serif;
+}
+
+body {
+  background-color: #F5F5F5;
+  color: #333333;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+.section-title,
+.metric-value,
+.nav-logo,
+.tab-btn {
+  font-weight: 700;
+}
+
+/* ─── App Shell ─── */
+.app-root {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #F5F5F5;
+  color: #333333;
+  z-index: 1;
+}
+
+.app-content {
+  position: relative;
+  z-index: 10;
+  flex-grow: 1;
+}
+
+/* ─── Glass Panels ─── */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+}
+
+.glass-panel-inner {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+}
+
+/* ─── Navbar ─── */
+.glass-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+.nav-logo {
+  color: #111111;
+  font-size: 15px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.env-badge {
+  background: #111111;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* ─── Tabs ─── */
+.tab-btn {
+  padding: 16px 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #AAAAAA;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: #111111;
+}
+
+.tab-btn.active-tab {
+  color: #111111;
+  border-bottom-color: #111111;
+}
+
+/* ─── Section Titles ─── */
+.section-title {
+  color: #111111;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-left: 3px solid #AAAAAA;
+  padding-left: 10px;
+}
+
+.section-title-lg {
+  color: #111111;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-left: 3px solid #AAAAAA;
+  padding-left: 10px;
+}
+
+/* ─── Metric Cards ─── */
+.metric-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  border-left: 3px solid #AAAAAA;
+  padding: 24px;
+}
+
+.metric-label {
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.metric-value {
+  color: #111111;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.metric-sub {
+  color: #888888;
+  font-size: 9px;
+  font-weight: 300;
+  margin-top: 4px;
+}
+
+/* ─── Severity Badges ─── */
+.badge-severity {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.badge-critical {
+  background: rgba(220, 30, 30, 0.10);
+  color: #CC0000;
+  border: 1px solid #CC0000;
+  box-shadow: 0 0 8px rgba(200, 0, 0, 0.4);
+  animation: flicker 1.5s infinite;
+}
+
+.badge-high {
+  background: rgba(200, 100, 0, 0.10);
+  color: #CC6600;
+  border: 1px solid #CC6600;
+  box-shadow: 0 0 6px rgba(200, 100, 0, 0.35);
+}
+
+.badge-medium {
+  background: rgba(0, 0, 0, 0.06);
+  color: #555555;
+  border: 1px solid #999999;
+}
+
+.badge-low {
+  background: rgba(0, 0, 0, 0.04);
+  color: #AAAAAA;
+  border: 1px solid #CCCCCC;
+}
+
+.badge-completed {
+  background: rgba(0, 0, 0, 0.05);
+  color: #777777;
+  border: 1px solid #BBBBBB;
+}
+
+.badge-running {
+  background: rgba(0, 0, 0, 0.06);
+  color: #555555;
+  border: 1px solid #999999;
+}
+
+.badge-default {
+  background: rgba(0, 0, 0, 0.04);
+  color: #AAAAAA;
+  border: 1px solid #CCCCCC;
+}
+
+@keyframes flicker {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(200, 0, 0, 0.4);
+  }
+
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 12px rgba(200, 0, 0, 0.6);
+  }
+}
+
+/* ─── Alert Type Text ─── */
+.alert-type-ddos {
+  color: #CC0000;
+  font-weight: 700;
+}
+
+.alert-type-brute {
+  color: #CC6600;
+  font-weight: 700;
+}
+
+.alert-type-port {
+  color: #555555;
+  font-weight: 400;
+}
+
+.alert-type-suspicious {
+  color: #888888;
+  font-weight: 400;
+}
+
+.alert-type-dns {
+  color: #AAAAAA;
+  font-weight: 400;
+}
+
+/* ─── Buttons ─── */
+.btn-glass {
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  color: #111111;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: #333333;
+}
+
+.btn-glass:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-glass-full {
+  width: 100%;
+}
+
+.btn-link {
+  color: #111111;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btn-link:hover {
+  color: #333333;
+}
+
+.btn-link-muted {
+  color: #888888;
+  font-size: 11px;
+  font-weight: 300;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 16px;
+  transition: color 0.15s ease;
+}
+
+.btn-link-muted:hover {
+  color: #111111;
+}
+
+/* ─── Form Inputs ─── */
+.input-glass,
+.select-glass {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 2px;
+  color: #333333;
+  font-weight: 300;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-glass::placeholder {
+  color: #BBBBBB;
+}
+
+.input-glass:focus,
+.select-glass:focus {
+  border-color: #333333;
+}
+
+.select-glass {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333333' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.select-glass option {
+  background: #FFFFFF;
+  color: #333333;
+}
+
+.input-glass.input-invalid {
+  animation: redFlicker 1.5s infinite;
+}
+
+@keyframes redFlicker {
+
+  0%,
+  100% {
+    border-color: #CC0000;
+    box-shadow: 0 0 8px rgba(200, 0, 0, 0.5),
+      0 0 16px rgba(200, 0, 0, 0.2);
+  }
+
+  33% {
+    border-color: #FF6666;
+    box-shadow: 0 0 3px rgba(200, 0, 0, 0.2);
+  }
+
+  66% {
+    border-color: #CC0000;
+    box-shadow: 0 0 12px rgba(200, 0, 0, 0.7);
+  }
+}
+
+.form-label {
+  display: block;
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+/* ─── Tables ─── */
+.table-glass {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-glass thead tr {
+  background: transparent;
+}
+
+.table-glass th {
+  padding: 12px 24px;
+  text-align: left;
+  color: #AAAAAA;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.table-glass tbody tr {
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  transition: background 0.15s ease;
+}
+
+.table-glass tbody tr:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.table-glass td {
+  padding: 16px 24px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #333333;
+  white-space: nowrap;
+}
+
+.table-glass td.text-bold {
+  color: #333333;
+  font-weight: 700;
+}
+
+.table-glass td.text-mono {
+  font-family: 'Bahnschrift Light', 'DIN Alternate', monospace;
+  color: #BBBBBB;
+}
+
+.table-glass td.text-mono-xs {
+  font-family: 'Bahnschrift Light', 'DIN Alternate', monospace;
+  color: #999999;
+  font-size: 11px;
+}
+
+.table-glass td.text-truncate {
+  white-space: normal;
+  max-width: 20rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-empty {
+  text-align: center;
+  color: #888888;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+/* ─── Status Messages ─── */
+.status-msg {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #888888;
+}
+
+.status-msg-error {
+  color: #CC0000;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.status-msg-success {
+  color: #333333;
+}
+
+/* ─── Error Banner ─── */
+.error-banner {
+  background: rgba(220, 30, 30, 0.08);
+  border-bottom: 1px solid rgba(200, 0, 0, 0.20);
+  color: #CC0000;
+  text-align: center;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 40;
+}
+
+.error-banner-text {
+  animation: blink-opacity 1.5s infinite;
+}
+
+@keyframes blink-opacity {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* ─── Alert Banner (Dashboard) ─── */
+.alert-banner {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 2px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.alert-banner-text {
+  color: #333333;
+  font-weight: 300;
+  font-size: 13px;
+  animation: blink-opacity 1.5s infinite;
+}
+
+.alert-banner-badge {
+  background: #111111;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── Drop Zone ─── */
+.drop-zone {
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  color: #333333;
+}
+
+.drop-zone:hover {
+  border-color: rgba(0, 0, 0, 0.30);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.drop-zone-icon {
+  color: #AAAAAA;
+}
+
+.drop-zone-hint {
+  color: #888888;
+}
+
+/* ─── Details Panel ─── */
+.details-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  padding: 24px;
+}
+
+.details-panel pre {
+  font-family: 'Bahnschrift Light', 'DIN Alternate', monospace;
+  font-size: 11px;
+  color: #333333;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+  padding: 16px;
+  overflow: auto;
+  max-height: 24rem;
+}
+
+/* ─── Modal ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.40);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 2px;
+  max-width: 42rem;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-divider {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin: 16px 0;
+}
+
+.info-box {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  padding: 16px;
+  color: #333333;
+  font-size: 13px;
+  font-weight: 300;
+  white-space: pre-line;
+}
+
+/* ─── Footer ─── */
+.app-footer {
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: #888888;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+  padding: 16px;
+  text-align: center;
+  margin-top: 24px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ─── Autonomous Agent ─── */
+.agent-hero {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.agent-hero-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.10);
+}
+
+.agent-hero-body {
+  padding: 24px;
+}
+
+.agent-hero-desc {
+  color: #888888;
+  font-size: 13px;
+  font-weight: 300;
+}
+
+.agent-error {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 300;
+  color: #CC0000;
+  background: rgba(220, 30, 30, 0.06);
+  border: 1px solid rgba(200, 0, 0, 0.15);
+  border-radius: 2px;
+  padding: 8px 12px;
+}
+
+.session-card {
+  width: 100%;
+  text-align: left;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.session-card:hover {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.session-card-selected {
+  border-color: #333333;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  background: rgba(255, 255, 255, 0.65);
+  padding: 12px 20px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111111;
+}
+
+.timeline-step-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 3px solid #AAAAAA;
+  border-radius: 2px;
+  padding: 16px;
+}
+
+.approval-action-card {
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 2px;
+  padding: 12px;
+}
+
+.command-pre {
+  font-family: 'Bahnschrift Light', 'DIN Alternate', monospace;
+  font-size: 11px;
+  color: #333333;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: #111111;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty-state-icon {
+  font-size: 2.25rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.empty-state-title {
+  color: #111111;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.empty-state-text {
+  color: #888888;
+  font-size: 13px;
+  font-weight: 300;
+  margin-top: 4px;
+}
+
+/* ─── Semantic Text Utilities ─── */
+.text-heading {
+  color: #111111;
+}
+
+.text-body {
+  color: #333333;
+}
+
+.text-muted {
+  color: #888888;
+}
+
+.text-id {
+  color: #BBBBBB;
+}
+
+.text-timestamp {
+  color: #999999;
+}
+
+/* ─── Three.js Canvas ─── */
+#three-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── Explain with AI buttons ─── */
+.btn-explain-alert,
+.btn-explain-scan {
+  color: #00AAFF;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 170, 255, 0.8),
+    0 0 16px rgba(0, 170, 255, 0.4),
+    0 0 24px rgba(0, 170, 255, 0.2);
+  animation: blueGlow 2s ease-in-out infinite;
+}
+
+@keyframes blueGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(0, 170, 255, 0.8),
+      0 0 16px rgba(0, 170, 255, 0.4),
+      0 0 24px rgba(0, 170, 255, 0.2);
+    color: #00AAFF;
+  }
+
+  50% {
+    text-shadow: 0 0 12px rgba(0, 170, 255, 1),
+      0 0 24px rgba(0, 170, 255, 0.8),
+      0 0 40px rgba(0, 170, 255, 0.4);
+    color: #44CCFF;
+  }
+}
+
+.btn-explain-alert:hover,
+.btn-explain-scan:hover {
+  text-shadow: 0 0 20px rgba(0, 170, 255, 1),
+    0 0 40px rgba(0, 170, 255, 0.8),
+    0 0 60px rgba(0, 170, 255, 0.4);
+  color: #44CCFF;
+  cursor: pointer;
+  animation: none;
+}
